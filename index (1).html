@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#174d70">
+<title>Azan International Organization</title>
+<style>
+:root{--blue:#174d70;--navy:#123c59;--pale:#eef5f9;--ink:#20313d;--muted:#61717d}
+*{box-sizing:border-box}body{margin:0;font-family:Arial,Helvetica,sans-serif;color:var(--ink);background:#f6f8fa}
+header{background:white;padding:16px max(20px,calc((100% - 960px)/2));display:flex;align-items:center;gap:12px;box-shadow:0 1px 5px #0001}
+.logo{background:var(--blue);color:white;font-weight:bold;padding:13px;border-radius:12px}
+.brand{font-weight:bold}.tagline{font-size:13px;color:var(--muted);margin-top:4px}
+main{max-width:960px;margin:auto;padding:22px 16px 50px}
+.hero{background:linear-gradient(135deg,var(--navy),#28759b);color:white;padding:34px 26px;border-radius:18px}
+.hero h1{font-size:clamp(27px,5vw,40px);margin:10px 0}.hero p{max-width:650px;line-height:1.6}
+nav{display:flex;gap:8px;overflow:auto;padding:16px 0}
+nav button{border:1px solid #d4e0e7;background:white;color:var(--blue);border-radius:22px;padding:10px 15px;white-space:nowrap;cursor:pointer}
+nav button.active,.primary{background:var(--blue);color:white}
+section h2{font-size:25px}.muted{color:var(--muted);line-height:1.6}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:13px}
+.card{background:white;border:1px solid #e0e7ec;border-radius:14px;padding:18px}
+.card h3{margin:8px 0}.symbol{font-size:26px}
+button,a{cursor:pointer}.primary{display:inline-block;text-decoration:none;border:0;border-radius:9px;padding:11px 16px;font-weight:bold}
+footer{text-align:center;color:var(--muted);font-size:13px;padding:25px}
+label{display:block;font-weight:bold;font-size:14px;margin:13px 0}
+input,textarea,select{display:block;width:100%;padding:11px;border:1px solid #ccd9e1;border-radius:8px;margin-top:5px;font:inherit}
+.note{background:var(--pale);padding:14px;border-radius:10px;color:#34566b;font-size:13px}
+</style>
+</head>
+<body>
+<header><div class="logo">AIO</div><div><div class="brand">Azan International Organization</div><div class="tagline">Supporting Communities. Delivering Hope.</div></div></header>
+<main>
+<div class="hero"><div style="font-size:12px;letter-spacing:2px">HEALTHCARE · HUMANITARIAN SUPPORT</div><h1>Advancing Healthcare in Underserved Communities</h1><p>Supporting access to essential medical resources, healthcare education, and humanitarian assistance in Afghanistan.</p><button class="primary" onclick="show('about')" style="background:white;color:#174d70">Discover AIO</button></div>
+<nav id="nav"><button class="active" data-page="home">Home</button><button data-page="about">About</button><button data-page="work">Our Work</button><button data-page="donate">Donate</button><button data-page="request">Request Support</button><button data-page="contact">Contact</button></nav>
+<div id="content"></div>
+</main><footer>Azan International Organization · Canada</footer>
+<script>
+const pages={
+home:`<h2>Welcome to AIO</h2><p class="muted">Working toward stronger healthcare and healthier communities.</p><div class="grid"><div class="card"><div class="symbol">🏥</div><h3>Healthcare Resources</h3><p class="muted">Medical equipment and supplies for healthcare institutions.</p></div><div class="card"><div class="symbol">🤝</div><h3>Humanitarian Aid</h3><p class="muted">Support for communities in need.</p></div><div class="card"><div class="symbol">🩺</div><h3>Medical Education</h3><p class="muted">Training and professional development.</p></div><div class="card"><div class="symbol">💙</div><h3>Support Our Work</h3><p class="muted">Explore ways to contribute to AIO.</p></div></div>`,
+about:`<h2>About AIO</h2><div class="grid"><div class="card"><h3>Our Mission</h3><p class="muted">To support underserved communities through access to medical resources, healthcare assistance, and education.</p></div><div class="card"><h3>Our Vision</h3><p class="muted">Healthier communities with improved access to quality healthcare and essential medical support.</p></div><div class="card"><h3>Our Commitment</h3><p class="muted">Responsible partnerships, humanitarian service, and support for healthcare institutions and professionals.</p></div></div>`,
+work:`<h2>Our Work</h2><div class="card"><h3>Healthcare Resources and Medical Support</h3><p class="muted">Supporting hospitals, clinics, laboratories, and healthcare institutions with medical equipment, devices, supplies, and other resources.</p></div><div class="card"><h3>Life-Saving Healthcare and Humanitarian Assistance</h3><p class="muted">Supporting initiatives related to blood disorders, maternal and child healthcare, and medical assistance during emergencies and crises.</p></div><div class="card"><h3>Medical Education and Professional Development</h3><p class="muted">Promoting specialized education, training, and capacity-building opportunities for healthcare professionals.</p></div>`,
+donate:`<h2>Support AIO</h2><div class="card"><p class="muted">Your support can help advance healthcare and humanitarian initiatives.</p><ul class="muted"><li>Donate eligible medical equipment and supplies.</li><li>Explore financial contributions toward approved projects.</li><li>Become a volunteer or organizational partner.</li></ul><p class="note">Donation payment options will be added after AIO establishes and verifies its donation process and eligibility.</p><a class="primary" href="mailto:info@azaninternational.org">Contact AIO</a></div>`,
+request:`<h2>Request Medical Support</h2><p class="muted">For healthcare institutions interested in contacting AIO.</p><form class="card" id="requestForm"><label>Institution name<input required></label><label>Contact person<input required></label><label>Email address<input type="email" required></label><label>Location<input placeholder="City, Province"></label><label>Type of support<select><option>Medical equipment</option><option>Medical supplies</option><option>Healthcare education</option><option>Other</option></select></label><label>Brief description<textarea rows="4" placeholder="Please do not include patient medical details."></textarea></label><button class="primary">Submit inquiry by email</button><p class="note">This demo opens your email app with the inquiry details. It does not store information on a server.</p></form>`,
+contact:`<h2>Contact AIO</h2><div class="card"><h3>Azan International Organization</h3><p class="muted">Canada</p><p>Email: <a href="mailto:info@azaninternational.org">info@azaninternational.org</a></p><p>Website: <a href="https://azaninternational.org">azaninternational.org</a></p><p class="muted">For partnerships, medical donations, volunteer inquiries, and general questions, please contact our organization.</p></div>`
+};
+function show(p){document.getElementById('content').innerHTML=pages[p]||pages.home;document.querySelectorAll('nav button').forEach(b=>b.classList.toggle('active',b.dataset.page===p));let f=document.getElementById('requestForm');if(f)f.addEventListener('submit',e=>{e.preventDefault();let d=new FormData(f);let body=[...d.entries()].map(x=>x[0]+': '+x[1]).join('\n');location.href='mailto:info@azaninternational.org?subject='+encodeURIComponent('Medical Support Inquiry')+'&body='+encodeURIComponent(body)})}
+document.querySelectorAll('nav button').forEach(b=>b.addEventListener('click',()=>show(b.dataset.page)));show('home');
+</script>
+</body></html>
